@@ -1,3 +1,52 @@
 import './style.css';
 
+import { TID } from '@atproto/common-web';
 
+const form = document.querySelector('form')!;
+const output = document.querySelector('output')!;
+const timestampInput =
+    document.querySelector('input[name="timestamp"]') as HTMLInputElement;
+const secondsInput =
+    document.querySelector('input[name="timestamp-secs"]') as HTMLInputElement;
+const microsInputs =
+    document.querySelector('input[name="timestamp-micros"]') as HTMLInputElement;
+
+// Generate a `tid` on form submission.
+form.addEventListener('submit', (evt) => {
+  evt.preventDefault();
+
+  const data = new FormData(evt.target as HTMLFormElement);
+  const timestamp = data.get('timestamp')! as string;
+  const seconds = parseInt(data.get('timestamp-secs') as string);
+  const micros = parseInt(data.get('timestamp-micros') as string);
+  const clockId = parseInt(data.get('clock-id') as string);
+
+  const datetime = new Date(`${timestamp}Z`); // Treat as UTC time.
+  datetime.setSeconds(seconds);
+  datetime.setMilliseconds(0); // Just to be safe, since we add it below.
+  const time = (datetime.getTime() * 1_000) + micros;
+
+  output.value = TID.fromTime(time, clockId).toString();
+});
+
+// Set the form to the current time.
+const nowBtn = document.querySelector('#now');
+nowBtn.addEventListener('click', () => void setTo(new Date()));
+
+// Assign the inputs with the specified time.
+function setTo(date: Date): void {
+  // `datetime-local` inputs cannot express sub-minute values, so we must
+  // extract this and display it separately.
+  const seconds = date.getSeconds();
+  date.setSeconds(0); // Clear
+  const millis = date.getMilliseconds();
+  date.setMilliseconds(0); // Clear
+
+  timestampInput.value = date.toISOString().slice(0, -1); // Drop trailing 'Z'.
+  secondsInput.valueAsNumber = seconds;
+
+  // JS dates only have millisecond precision.
+  microsInputs.valueAsNumber = millis * 1_000;
+}
+
+setTo(new Date()); // Default to current date on page load.
