@@ -9,12 +9,14 @@
   "scripts": {
     "start": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "pnpm run -s build && netlify deploy --prod --no-build"
   },
   "dependencies": {
     "@atproto/common-web": "^0.5.1"
   },
   "devDependencies": {
+    "netlify-cli": "^26.1.0",
     "typescript": "~6.0.2",
     "vite": "^8.0.12"
   }
