@@ -8,7 +8,7 @@ const timestampInput =
     document.querySelector('input[name="timestamp"]') as HTMLInputElement;
 const secondsInput =
     document.querySelector('input[name="timestamp-secs"]') as HTMLInputElement;
-const microsInputs =
+const microsInput =
     document.querySelector('input[name="timestamp-micros"]') as HTMLInputElement;
 const clockIdInput =
     document.querySelector('input[name="clock-id"]') as HTMLInputElement;
@@ -52,7 +52,7 @@ function setTo(date: Date): void {
   secondsInput.valueAsNumber = seconds;
 
   // JS dates only have millisecond precision.
-  microsInputs.valueAsNumber = millis * 1_000;
+  microsInput.valueAsNumber = millis * 1_000;
 }
 
 setTo(new Date()); // Default to current date on page load.
