@@ -1,0 +1,7 @@
+{
+  "name": "@dgp1130/tid",
+  "version": "0.0.0",
+  "private": "true",
+  "type": "module",
+  "description": "Trivial web application for directly generating atproto `tid` values."
+}
