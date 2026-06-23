@@ -29,3 +29,7 @@ form {
 form button {
   max-width: 100px;
 }
+
+#source {
+  float: right;
+}
