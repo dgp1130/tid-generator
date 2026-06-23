@@ -10,6 +10,10 @@ const secondsInput =
     document.querySelector('input[name="timestamp-secs"]') as HTMLInputElement;
 const microsInputs =
     document.querySelector('input[name="timestamp-micros"]') as HTMLInputElement;
+const clockIdInput =
+    document.querySelector('input[name="clock-id"]') as HTMLInputElement;
+const randomizeClockIdBtn =
+    document.querySelector('#randomize-clock-id') as HTMLButtonElement;
 const copyBtn = document.querySelector('#copy') as HTMLButtonElement;
 const copiedMsg = document.querySelector('#copied-msg') as HTMLSpanElement;
 
@@ -65,3 +69,13 @@ copyBtn.addEventListener('click', async () => {
   });
   copiedMsg.style.display = 'none';
 });
+
+const MAX_CLOCK_ID = 1024;
+function randomizeClockId(): void {
+  clockIdInput.valueAsNumber = Math.floor(Math.random() * MAX_CLOCK_ID);
+}
+
+// Pick a random clock ID on page load.
+randomizeClockId();
+
+randomizeClockIdBtn.addEventListener('click', () => void randomizeClockId());
