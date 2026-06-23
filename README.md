@@ -1,5 +1,7 @@
 # `tid`
 
+Production deployment: https://tid.dwac.dev/
+
 Trivial web application for directly generating atproto `tid` values.
 
-https://atproto.com/specs/tid
+Reference: https://atproto.com/specs/tid
