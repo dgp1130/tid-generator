@@ -10,6 +10,8 @@ const secondsInput =
     document.querySelector('input[name="timestamp-secs"]') as HTMLInputElement;
 const microsInputs =
     document.querySelector('input[name="timestamp-micros"]') as HTMLInputElement;
+const copyBtn = document.querySelector('#copy') as HTMLButtonElement;
+const copiedMsg = document.querySelector('#copied-msg') as HTMLSpanElement;
 
 // Generate a `tid` on form submission.
 form.addEventListener('submit', (evt) => {
@@ -50,3 +52,16 @@ function setTo(date: Date): void {
 }
 
 setTo(new Date()); // Default to current date on page load.
+
+// Copy the `tid`.
+copyBtn.addEventListener('click', async () => {
+  // Copy the text.
+  await navigator.clipboard.writeText(output.textContent);
+
+  // Flash a "Copied!" message.
+  copiedMsg.style.display = '';
+  await new Promise<void>((resolve) => {
+    setTimeout(() => void resolve(), 3_000);
+  });
+  copiedMsg.style.display = 'none';
+});

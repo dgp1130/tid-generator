@@ -20,7 +20,11 @@
 
       <button type="submit">Generate</button>
 
-      <output id="tid"></output>
+      <div>
+        <label><code>tid</code>: <output id="tid">-</output></label>
+        <button id="copy" type="button">Copy</button>
+        <span id="copied-msg" style="display: none;">Copied!</span>
+      </div>
     </form>
 
     <script type="module" src="/src/main.ts"></script>
