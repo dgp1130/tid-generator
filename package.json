@@ -3,5 +3,6 @@
   "version": "0.0.0",
   "private": "true",
   "type": "module",
-  "description": "Trivial web application for directly generating atproto `tid` values."
+  "description": "Trivial web application for directly generating atproto `tid` values.",
+  "license": "MIT"
 }
