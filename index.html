@@ -7,32 +7,34 @@
     <title>tid Generator</title>
   </head>
   <body>
-    <h1><code>tid</code> Generator</h1>
+    <div id="modal">
+      <h1><code>tid</code> Generator</h1>
 
-    <form action="#">
-      <!-- Timestamp -->
-      <div>
-        <label>Timestamp (UTC): <input type="datetime-local" name="timestamp" required></label>
-        : <input type="number" name="timestamp-secs" aria-label="seconds" min="0" max="60" step="1"> seconds
-        . <input type="number" name="timestamp-micros" aria-label="microseconds" min="0" max="999999" step="1"> microseconds
-      </div>
-      <button type="button" id="now">Now</button>
+      <form action="#">
+        <!-- Timestamp -->
+        <div>
+          <label>Timestamp (UTC): <input type="datetime-local" name="timestamp" required></label>
+          : <input type="number" name="timestamp-secs" aria-label="seconds" min="0" max="60" step="1"> seconds
+          . <input type="number" name="timestamp-micros" aria-label="microseconds" min="0" max="999999" step="1"> microseconds
+        </div>
+        <button type="button" id="now">Now</button>
 
-      <!-- Clock ID. -->
-      <div>
-        <label>Clock ID: <input type="number" name="clock-id" min="0" max="1024"></label>
-        <button type="button" id="randomize-clock-id">Randomize</button>
-      </div>
+        <!-- Clock ID. -->
+        <div>
+          <label>Clock ID: <input type="number" name="clock-id" min="0" max="1024"></label>
+          <button type="button" id="randomize-clock-id">Randomize</button>
+        </div>
 
-      <button type="submit">Generate</button>
+        <button type="submit">Generate</button>
 
-      <!-- Outputs. -->
-      <div>
-        <label><code>tid</code>: <output id="tid">-</output></label>
-        <button id="copy" type="button">Copy</button>
-        <span id="copied-msg" style="display: none;">Copied!</span>
-      </div>
-    </form>
+        <!-- Outputs. -->
+        <div>
+          <label><code>tid</code>: <output id="tid">-</output></label>
+          <button id="copy" type="button">Copy</button>
+          <span id="copied-msg" style="display: none;">Copied!</span>
+        </div>
+      </form>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
