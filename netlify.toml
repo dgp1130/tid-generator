@@ -1,0 +1,16 @@
+# Netlify deployment configuration.
+# See: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+
+# Don't do anything to build, site should already be built.
+command = "echo \"Do not build in Netlify, run deployment with \\`--no-build\\`.\""
+
+# Root directory of the output is `dist/`.
+publish = "dist/"
+
+[build.processing]
+
+# Probably not super important to skip, but don't want to overcomplicate things
+# more than necessary.
+skip_processing = true
