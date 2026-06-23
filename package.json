@@ -6,7 +6,7 @@
   "description": "Trivial web application for directly generating atproto `tid` values.",
   "license": "MIT",
   "scripts": {
-    "dev": "vite",
+    "start": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview"
   },
