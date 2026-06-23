@@ -36,7 +36,7 @@ form.addEventListener('submit', (evt) => {
 });
 
 // Set the form to the current time.
-const nowBtn = document.querySelector('#now');
+const nowBtn = document.querySelector('#now')!;
 nowBtn.addEventListener('click', () => void setTo(new Date()));
 
 // Assign the inputs with the specified time.
